@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Калькулятор · Punch Designers</title>
+  <meta name="description" content="Скільки коштує таска: озвучка, генерація відео та ліпсинк" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" type="image/svg+xml" href="icons/calc.svg" />
+  <link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="hub.css" />
+  <link rel="stylesheet" href="calc.css" />
+</head>
+<body class="calc-page">
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><span>Punch <b>Calc</b></span><small class="mono">powered by MD team</small></span>
+    </a>
+    <div class="topbar-right">
+      <button class="btn btn--ghost btn--sm" id="reset" type="button" title="Очистити поля цієї вкладки">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="hide-sm">Очистити</span>
+      </button>
+      <button class="btn btn--primary btn--sm" id="copyTop" type="button">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Скопіювати звіт</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="task-tabs" aria-label="Вкладки тасок">
+    <div class="task-tabs-list" id="tabList"></div>
+    <button class="icon-btn task-tabs-add" id="addTab" type="button" title="Нова вкладка" aria-label="Нова вкладка"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  </nav>
+
+  <main class="calc">
+    <div class="calc-main">
+      <section class="panel" style="--i:0">
+        <label class="field field--flush">
+          <span>Посилання на таску або назва</span>
+          <input type="text" id="task" placeholder="https://tasks.punch.top/boards/DTA/tasks/DTA-3430" autocomplete="off" />
+        </label>
+      </section>
+
+      <!-- 1. voice-over -->
+      <section class="panel" style="--i:1">
+        <header class="sec-head">
+          <span class="sec-num mono">01</span>
+          <h2>Озвучка</h2>
+          <span class="sec-cost mono" id="costVoice">$0.00</span>
+        </header>
+
+        <div class="seg" role="radiogroup" aria-label="Сервіс озвучки" id="voiceSeg"></div>
+        <p class="hint" id="voiceNote"></p>
+
+        <div id="voiceBody">
+          <div class="field">
+            <span class="field-row">
+              <span>Текст</span>
+              <label class="switch"><input type="checkbox" id="manualChars" /><i></i>Символи вручну</label>
+            </span>
+            <textarea id="script" rows="5" placeholder="Вставте сценарій — порахую символи та тривалість"></textarea>
+            <input type="text" id="chars" class="mono" inputmode="decimal" placeholder="Кількість символів, напр. 6*180" hidden />
+          </div>
+          <div class="stats mono">
+            <span><b id="statChars">0</b> симв.</span>
+            <span><b id="statWords">0</b> слів</span>
+            <span title="Середній темп мовлення">≈ <b id="statDur">0 с</b> мовлення</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. video generation -->
+      <section class="panel" style="--i:2">
+        <header class="sec-head">
+          <span class="sec-num mono">02</span>
+          <h2>Генерація відео</h2>
+          <span class="sec-cost mono" id="costVideo">$0.00</span>
+        </header>
+        <div class="video-grid" id="videoGrid"></div>
+      </section>
+
+      <!-- 3. lip sync -->
+      <section class="panel" style="--i:3">
+        <header class="sec-head">
+          <span class="sec-num mono">03</span>
+          <h2>Ліпсинк</h2>
+          <span class="sec-cost mono" id="costLip">$0.00</span>
+        </header>
+        <p class="hint" id="lipHint"></p>
+        <div class="lip-rows" id="lipRows"></div>
+        <button class="btn btn--soft btn--sm add-row" id="addLip" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Додати генерацію
+        </button>
+      </section>
+    </div>
+
+    <!-- summary -->
+    <aside class="panel summary" style="--i:4" aria-label="Підсумок">
+      <span class="summary-label">Разом за таску</span>
+      <div class="total"><span id="total">$0.00</span></div>
+      <div class="total-exact mono" id="totalExact">точно $0.0000</div>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <ul class="lines" id="lines"></ul>
+      <button class="btn btn--primary btn--block" id="copy" type="button">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Скопіювати звіт
+      </button>
+      <p class="summary-foot">У полях можна писати вирази: <span class="mono">6*180</span>, <span class="mono">4x21</span>, <span class="mono">100+50</span>. Все зберігається в цьому браузері.</p>
+    </aside>
+  </main>
+
+  <!-- phone: the total stays in view -->
+  <div class="dock" id="dock">
+    <div><span class="summary-label">Разом</span><b id="dockTotal">$0.00</b></div>
+    <button class="btn btn--primary btn--sm" id="copyDock" type="button">Скопіювати звіт</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="calc.js"></script>
+  <script type="module" src="bg.js"></script>
+</body>
+</html>

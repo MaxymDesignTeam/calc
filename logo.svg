@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="55 160 470 470">
+  <!-- Punch "P" mark (New Punch logo.svg), recoloured in the LipSync brand gradient -->
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="120" y1="600" x2="520" y2="200">
+      <stop offset="0" stop-color="#ff4d2e"/>
+      <stop offset="1" stop-color="#ff9a3d"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#g)">
+    <path d="M97.5,237.6l-35.3-35.2l338.2-1.6c0,0,119.4-6.9,115.2,105.7c-4.4,117.4-116.1,147-216.8,147L278.2,420c0,0,141.7-4.8,156.4-88.1c19.7-111.9-55.1-92-157.3-94.3L97.5,237.6z"/>
+    <path d="M273.2,588.5H167l78.7-350.9l53.2,86l-51.6,241.9C247.3,565.5,239.2,588.5,273.2,588.5z"/>
+  </g>
+</svg>
